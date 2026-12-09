@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Pulse as one container: the server, its pages, and a SQLite file under /data.
-FROM node:26-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 # pnpm comes from a lockfile (container/pnpm), so npm checks it against a hash
 COPY container/pnpm /opt/pnpm
 RUN npm ci --prefix /opt/pnpm && ln -s /opt/pnpm/node_modules/.bin/pnpm /usr/local/bin/pnpm
